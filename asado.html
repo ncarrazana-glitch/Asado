@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta property="og:title" content="🔥 ¡ASADO EN LO DE NACHO! 🍖">
+    <meta property="og:description" content="Jueves 21 - 20:30hs. ¿Te lo vas a perder? Entrá y confirmá.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=500&auto=format&fit=crop">
+    <meta property="og:type" content="website">
+
+    <title>Asado Quincho de Nacho</title>
+
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --accent: #ff4d00;
+            --accent-hover: #e64500;
+            --text-main: #ffffff;
+            --text-dim: #b3b3b3;
+            --whatsapp-green: #25D366;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            background: var(--card-bg);
+            padding: 40px 25px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-align: center;
+            border: 1px solid #333;
+        }
+
+        h1 { font-size: 2.2rem; margin-bottom: 10px; color: var(--accent); }
+        h2 { font-size: 1.5rem; margin-bottom: 20px; }
+        p { font-size: 1.1rem; line-height: 1.6; color: var(--text-dim); }
+
+        .highlight {
+            color: #ffb703;
+            font-weight: bold;
+            font-size: 1.3rem;
+            display: block;
+            margin: 15px 0;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 16px;
+            border-radius: 12px;
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary { background: var(--accent); color: white; }
+        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+
+        .btn-secondary { background: #333; color: white; }
+        .btn-secondary:hover { background: #444; }
+
+        .btn-whatsapp {
+            background: var(--whatsapp-green);
+            color: white;
+            text-decoration: none;
+            padding: 16px;
+            border-radius: 12px;
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .back-link {
+            margin-top: 20px;
+            display: inline-block;
+            color: var(--text-dim);
+            text-decoration: underline;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        /* Animación suave */
+        #content { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="content">
+        </div>
+</div>
+
+<script>
+    // CONFIGURACIÓN: Acá ya está tu número listo para funcionar
+    const MI_TELEFONO = "5493816151358"; 
+
+    const contentDiv = document.getElementById('content');
+
+    function showStart() {
+        contentDiv.innerHTML = `
+            <h1>🔥 ASADO 🔥</h1>
+            <p>Quincho de Nacho</p>
+            <h2>¿Se hace el viernes?</h2>
+            <div class="btn-group">
+                <button class="btn-primary" onclick="showViernes()">Sí, de una</button>
+                <button class="btn-secondary" onclick="showJueves()">No, ni loco</button>
+            </div>
+        `;
+    }
+
+    function showViernes() {
+        contentDiv.innerHTML = `
+            <h1>😠 ERROR</h1>
+            <p>Los viernes hay mucha gente en todos lados. Andá a La Querencia si querés.</p>
+            <span class="back-link" onclick="showStart()">⬅ Volver a elegir</span>
+        `;
+    }
+
+    function showJueves() {
+        contentDiv.innerHTML = `
+            <h1>📅 JUEVES 21</h1>
+            <p>La cita es a las <span class="highlight">20:30 HS</span></p>
+            <p>¿Hay presupuesto para la gloria?</p>
+            <div class="btn-group">
+                <button class="btn-primary" onclick="showConfirmacion()">Sí, obvio</button>
+                <button class="btn-secondary" onclick="showPobre()">No llego...</button>
+            </div>
+            <span class="back-link" onclick="showStart()">⬅ Volver</span>
+        `;
+    }
+
+    function showConfirmacion() {
+        const mensajeWa = encodeURIComponent("¡Hola Nacho! Confirmadísimo para el asado del Jueves 21. Ya me guardé los 20k para transferir. 🥩🍻");
+        const linkWa = `https://wa.me/${MI_TELEFONO}?text=${mensajeWa}`;
+
+        contentDiv.innerHTML = `
+            <h1>✅ ¡JOYITA!</h1>
+            <p>Pasos a seguir:</p>
+            <ul style="text-align:left; color: var(--text-dim);">
+                <li>💸 Transferir $20k (rjalder.mp)</li>
+                <li>🍺 Traer tu chupi</li>
+                <li>🏓 Entrenar para el ping pong</li>
+            </ul>
+            <a href="${linkWa}" class="btn-whatsapp" target="_blank">CONFIRMAR POR WHATSAPP</a>
+            <span class="back-link" onclick="showJueves()">⬅
